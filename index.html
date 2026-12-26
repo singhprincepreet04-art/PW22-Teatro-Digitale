@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartellone – Teatro Civico di Borgo San Giacomo</title>
+  <meta name="description" content="Scopri la stagione 2026/27 del Teatro Civico di Borgo San Giacomo: prosa, opera lirica, musica da camera, danza e teatro ragazzi.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/comune.js" defer></script>
+  <script src="js/cartellone.js" defer></script>
+</head>
+<body>
+  <header id="testata"></header>
+
+  <section class="hero">
+    <img class="hero-img" src="img/hero_teatro.jpg" alt="Interno del Teatro Civico di Borgo San Giacomo">
+    <div class="hero-velo"></div>
+    <div class="contenitore">
+      <span class="hero-sopratitolo">Stagione 2026/27 · TeatroDigitale</span>
+      <h1>Il sipario si apre anche online.</h1>
+      <p>Esplora gli spettacoli in cartellone, scegli il tuo posto direttamente sulla pianta della sala e conserva il biglietto digitale nella tua area personale.</p>
+      <div class="hero-azioni">
+        <a href="repliche.html" class="bottone chiaro">Prenota i tuoi posti</a>
+        <a href="#cartellone" class="bottone trasp">Sfoglia la stagione</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="contenitore" id="cartellone">
+    <div class="intestazione-pagina">
+      <h2>Cartellone della stagione</h2>
+      <p class="sottotitolo">Filtra per titolo, interprete, genere o sala e apri la scheda completa per scoprire date e recensioni.</p>
+    </div>
+
+    <form class="filtri" id="ricerca">
+      <input type="search" id="testo" placeholder="Cerca spettacolo, autore, cast..." aria-label="Testo da cercare">
+      <select id="genere" aria-label="Genere">
+        <option value="">Tutti i generi</option>
+        <option>Prosa</option>
+        <option>Opera lirica</option>
+        <option>Musica da camera</option>
+        <option>Danza contemporanea</option>
+        <option>Teatro ragazzi</option>
+        <option>Monologo</option>
+      </select>
+      <select id="sala" aria-label="Sala">
+        <option value="">Tutte le sale</option>
+      </select>
+      <button type="submit">Filtra</button>
+    </form>
+
+    <div class="avviso" id="messaggio"></div>
+    <div class="griglia-spettacoli" id="risultati"></div>
+  </main>
+
+  <div class="modale-sfondo" id="modale-spettacolo" role="dialog" aria-modal="true" aria-labelledby="dettaglio-titolo">
+    <div class="modale">
+      <div class="modale-testata">
+        <div>
+          <span class="etichetta" id="dettaglio-genere"></span>
+          <h2 id="dettaglio-titolo" style="margin-top:0.35rem;"></h2>
+        </div>
+        <button class="modale-chiudi" type="button" onclick="chiudiModale('modale-spettacolo')" aria-label="Chiudi">×</button>
+      </div>
+      <div class="modale-corpo" id="dettaglio-corpo"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="contenitore">
+      Teatro Civico di Borgo San Giacomo · Piattaforma TeatroDigitale (ente simulato a scopo didattico)
+    </div>
+  </footer>
+</body>
+</html>
