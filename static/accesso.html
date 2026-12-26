@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accesso – Teatro Civico di Borgo San Giacomo</title>
+  <meta name="description" content="Accedi o crea un account spettatore per prenotare posti e gestire i tuoi biglietti digitali.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/comune.js" defer></script>
+  <script src="js/accesso.js" defer></script>
+</head>
+<body>
+  <header id="testata"></header>
+
+  <main class="contenitore">
+    <div class="intestazione-pagina">
+      <h1>Accedi o registrati</h1>
+      <p class="sottotitolo">Per prenotare i posti in sala, scaricare il biglietto digitale e lasciare recensioni serve un account.</p>
+    </div>
+
+    <div class="avviso" id="messaggio"></div>
+
+    <div class="moduli">
+      <form class="scheda" id="form-login">
+        <h2>Accedi</h2>
+        <div class="campo">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" style="margin-top:0.4rem;">Entra nel teatro</button>
+      </form>
+
+      <form class="scheda" id="form-registrazione">
+        <h2>Crea account spettatore</h2>
+        <div class="griglia-form">
+          <div class="campo">
+            <label for="reg-nome">Nome</label>
+            <input id="reg-nome" autocomplete="given-name" required>
+          </div>
+          <div class="campo">
+            <label for="reg-cognome">Cognome</label>
+            <input id="reg-cognome" autocomplete="family-name" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="reg-password">Password (almeno 8 caratteri)</label>
+          <input id="reg-password" type="password" minlength="8" autocomplete="new-password" required>
+        </div>
+        <label class="consenso">
+          <input type="checkbox" id="reg-consenso">
+          <span>Ho letto l'informativa privacy e acconsento al trattamento dei dati per la gestione dei biglietti e delle prenotazioni.</span>
+        </label>
+        <button type="submit" style="margin-top:0.4rem;">Registrati</button>
+      </form>
+    </div>
+
+    <div class="box-demo">
+      <strong>Account di prova precaricati:</strong><br>
+      Spettatore: <code class="mono">spettatore@teatro.example</code> / <code class="mono">Teatro2026</code><br>
+      Direzione (Admin): <code class="mono">admin@teatro.example</code> / <code class="mono">Admin2026</code>
+    </div>
+  </main>
+
+  <footer>
+    <div class="contenitore">
+      Teatro Civico di Borgo San Giacomo · Piattaforma TeatroDigitale (ente simulato a scopo didattico)
+    </div>
+  </footer>
+</body>
+</html>

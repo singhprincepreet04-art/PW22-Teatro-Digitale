@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario e Posti – Teatro Civico di Borgo San Giacomo</title>
+  <meta name="description" content="Consulta le prossime repliche e scegli il tuo posto su platea e galleria con prenotazione immediata.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/comune.js" defer></script>
+  <script src="js/repliche.js" defer></script>
+</head>
+<body>
+  <header id="testata"></header>
+
+  <main class="contenitore">
+    <div class="intestazione-pagina">
+      <h1>Calendario delle repliche</h1>
+      <p class="sottotitolo">Seleziona uno spettacolo in programma per aprire la mappa interattiva della sala e scegliere fino a 6 posti.</p>
+    </div>
+
+    <form class="filtri due" id="filtri-repliche">
+      <select id="filtro-genere" aria-label="Genere">
+        <option value="">Tutti i generi</option>
+        <option>Prosa</option>
+        <option>Opera lirica</option>
+        <option>Musica da camera</option>
+        <option>Danza contemporanea</option>
+        <option>Teatro ragazzi</option>
+        <option>Monologo</option>
+      </select>
+      <select id="filtro-sala" aria-label="Sala">
+        <option value="">Tutte le sale</option>
+      </select>
+      <button type="submit">Aggiorna</button>
+    </form>
+
+    <div class="avviso" id="messaggio"></div>
+    <div class="lista-repliche" id="repliche"></div>
+  </main>
+
+  <div class="modale-sfondo" id="modale-mappa" role="dialog" aria-modal="true" aria-labelledby="mappa-titolo">
+    <div class="modale">
+      <div class="modale-testata">
+        <div>
+          <span class="etichetta" id="mappa-sala"></span>
+          <h2 id="mappa-titolo" style="margin-top:0.35rem;"></h2>
+          <p class="meta" id="mappa-data"></p>
+        </div>
+        <button class="modale-chiudi" type="button" onclick="chiudiModale('modale-mappa')" aria-label="Chiudi">×</button>
+      </div>
+      <div class="modale-corpo">
+        <div class="avviso" id="messaggio-mappa"></div>
+        <div class="palco-wrap">
+          <div class="palcoscenico">Palcoscenico</div>
+          <div id="griglia-posti"></div>
+          <div class="legenda-sala">
+            <span class="legenda-voce"><span class="legenda-box"></span> Platea libera</span>
+            <span class="legenda-voce"><span class="legenda-box galleria"></span> Galleria libera</span>
+            <span class="legenda-voce"><span class="legenda-box selezionato"></span> Selezionato</span>
+            <span class="legenda-voce"><span class="legenda-box occupato"></span> Occupato</span>
+          </div>
+        </div>
+
+        <div class="riepilogo-acquisto">
+          <div>
+            <p class="meta" id="riepilogo-posti">Nessun posto selezionato (max 6)</p>
+            <div style="display:flex;align-items:center;gap:0.7rem;margin-top:0.45rem;flex-wrap:wrap;">
+              <label for="scelta-tariffa" style="font-size:0.85rem;font-weight:600;">Tariffa:</label>
+              <select id="scelta-tariffa" style="width:auto;padding:0.4rem 0.7rem;">
+                <option value="intero">Intero</option>
+                <option value="ridotto">Ridotto Under 25 / Over 65 (-20%)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;">
+            <span class="prezzo-grande" id="riepilogo-totale">€ 0,00</span>
+            <button type="button" id="btn-conferma-posti" disabled>Conferma prenotazione</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="contenitore">
+      Teatro Civico di Borgo San Giacomo · Piattaforma TeatroDigitale (ente simulato a scopo didattico)
+    </div>
+  </footer>
+</body>
+</html>
